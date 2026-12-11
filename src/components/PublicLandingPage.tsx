@@ -21,7 +21,6 @@ import {
 } from '../data/mockData';
 import { InquiryRelationship, Specialist } from '../types';
 import { FacilityGalleryModal } from './FacilityGalleryModal';
-import { LegalNoticeModal, LegalTab } from './LegalNoticeModal';
 import { ResilientImage } from './ResilientImage';
 import { SpecialistsTab } from './SpecialistsTab';
 
@@ -46,7 +45,6 @@ export function PublicLandingPage({
   const [galleryModalOpen, setGalleryModalOpen] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [legalModalTab, setLegalModalTab] = useState<LegalTab | null>(null);
 
   // Form state
   const [fullName, setFullName] = useState('');
@@ -56,13 +54,6 @@ export function PublicLandingPage({
   const [message, setMessage] = useState('');
   const [formError, setFormError] = useState('');
   const [submittedRecordName, setSubmittedRecordName] = useState<string | null>(null);
-
-  useEffect(() => {
-    document.title =
-      activeTab === 'especialistas'
-        ? 'Nuestros Especialistas | Clínica Integral Fortaleza'
-        : 'Clínica Integral Fortaleza | Orientación y Bienestar';
-  }, [activeTab]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -953,19 +944,9 @@ export function PublicLandingPage({
                     Solicitar orientación confidencial
                   </button>
 
-                  <p className="flex flex-wrap items-center justify-center gap-1.5 text-center text-[11px] text-[#1B3B48]/65">
-                    <Lock className="h-3.5 w-3.5 shrink-0 text-[#1E4D40]" aria-hidden="true" />
-                    <span>
-                      Tus antecedentes son tratados bajo estricta confidencialidad. Revisa nuestra{' '}
-                      <button
-                        type="button"
-                        onClick={() => setLegalModalTab('privacidad')}
-                        className="font-medium text-[#1E4D40] underline underline-offset-2 hover:text-[#163B31]"
-                      >
-                        Política de privacidad
-                      </button>
-                      .
-                    </span>
+                  <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-[#1B3B48]/65">
+                    <Lock className="h-3.5 w-3.5 text-[#1E4D40]" aria-hidden="true" />
+                    <span>Tus antecedentes son tratados bajo estricta confidencialidad profesional.</span>
                   </p>
                 </form>
               </div>
@@ -1089,25 +1070,7 @@ export function PublicLandingPage({
           </div>
 
           <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-xs text-[#FAF9F6]/60 sm:flex-row sm:items-center">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-              <p>Esta web es una creación de Studio KognitIA.</p>
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setLegalModalTab('privacidad')}
-                  className="text-[#FAF9F6]/75 underline-offset-2 hover:text-white hover:underline"
-                >
-                  Política de privacidad
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLegalModalTab('condiciones')}
-                  className="text-[#FAF9F6]/75 underline-offset-2 hover:text-white hover:underline"
-                >
-                  Condiciones de orientación
-                </button>
-              </div>
-            </div>
+            <p>Esta web es una creación de Studio KognitIA.</p>
             <a
               href="https://centrofortaleza-app.ai.studio/"
               target="_blank"
@@ -1140,12 +1103,6 @@ export function PublicLandingPage({
         photos={FACILITY_GALLERY}
         onClose={() => setGalleryModalOpen(false)}
         onRequestOrientation={() => scrollToSection('contacto')}
-      />
-
-      <LegalNoticeModal
-        activeTab={legalModalTab}
-        onChangeTab={setLegalModalTab}
-        onClose={() => setLegalModalTab(null)}
       />
     </div>
   );
